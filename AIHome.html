@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyrdrobe. | Your Personal Style Curator</title>
+    <style>
+        :root {
+            --midnight-blue: #1C2E4A;
+            --teal: #567C8D;
+            --beige: #F5EFEB;
+            --sky-blue: #C8D9E6;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--beige);
+            color: var(--midnight-blue);
+            line-height: 1.6;
+        }
+
+        /* --- CONSTANT NAVBAR --- */
+        .navbar {
+            width: 100%;
+            padding: 20px 60px;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 3px solid var(--midnight-blue);
+        }
+
+        .nav-logo {
+            color: var(--midnight-blue);
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--teal);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--midnight-blue); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            color: var(--white);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1.2s ease-in-out;
+            filter: brightness(0.5);
+        }
+
+        .hero-content h1 { font-size: 4rem; margin-bottom: 15px; font-weight: 800; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 30px; color: var(--sky-blue); }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-primary { background: var(--midnight-blue); color: white; margin-right: 15px; }
+        .btn-secondary { border: 2px solid var(--white); color: white; }
+        .btn-secondary:hover { background: var(--white); color: var(--midnight-blue); }
+
+        /* --- SECTION STYLING --- */
+        section {
+            padding: 120px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            background-color: var(--white);
+        }
+
+        .about-text {
+            max-width: 850px;
+            font-size: 1.15rem;
+            color: var(--teal);
+            line-height: 1.8;
+        }
+
+        /* --- SIMPLIFIED CONTACT SECTION --- */
+        #contact {
+            background-color: var(--sky-blue);
+            min-height: 50vh;
+        }
+
+        .contact-details {
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+        }
+
+        .contact-item span {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--teal);
+            margin-bottom: 5px;
+        }
+
+        .contact-link {
+            font-size: 1.8rem;
+            color: var(--midnight-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: var(--midnight-blue);
+            color: var(--beige);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .nav-links { gap: 15px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .contact-link { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#home" class="nav-logo">Wyrdrobe.</a>
+        <ul class="nav-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register here</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <h1>Style Without Limits.</h1>
+		<p> "Your taste, thoughtfully recommended."</p>
+            <div class="cta">
+                <a href="/register" class="btn btn-primary">Join the Collection</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <div class="about-text">
+            <p>At <strong>Wyrdrobe.</strong>, we believe fashion should be personal, effortless, and data-driven. We bridge the gap between your unique body silhouette and the ever-changing world of trends. By analyzing your preferences, we provide curated style suggestions that make sure you look your best, every single day.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <p style="color: var(--teal); margin-bottom: 40px;">Have questions? Reach out to us directly.</p>
+        
+        <div class="contact-details">
+            <div class="contact-item">
+                <span>Email Us</span>
+                <a href="mailto:help@wyrdrobe.com" class="contact-link">help@wyrdrobe.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <span>Call Us</span>
+                <a href="tel:+1234567890" class="contact-link">+91 9876542310</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">Wyrdrobe.</span>
+        <p>&copy; 2026 Your Fashion Journey. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple Image Slider
+        const images = [
+            'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070',
+            'https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070',
+            'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070'
+        ];
+
+        let index = 0;
+        const bg = document.getElementById('heroBg');
+
+        function slide() {
+            bg.style.backgroundImage = `url('${images[index]}')`;
+            index = (index + 1) % images.length;
+        }
+        slide();
+        setInterval(slide, 5000); // 5 seconds for a smoother transition
+    </script>
+</body>
+</html>

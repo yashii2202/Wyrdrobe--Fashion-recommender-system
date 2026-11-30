@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyrdrobe | Style Your Look</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --midnight-blue: #1C2E4A; --teal: #567C8D; --sky-blue: #C8D9E6; --white: #FFFFFF; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, var(--midnight-blue) 0%, var(--teal) 100%); min-height: 100vh; color: var(--white); }
+        .navbar { padding: 20px 8%; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); }
+        .nav-logo { font-weight: 900; color: var(--white); text-decoration: none; }
+        .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; max-width: 1200px; margin: 40px auto; padding: 20px; }
+        .main-img { width: 100%; max-height: 550px; object-fit: contain; border-radius: 25px; background: white; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .sidebar { background: rgba(255, 255, 255, 0.08); padding: 30px; border-radius: 25px; backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .pair-item { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 15px; margin-bottom: 15px; }
+        .pair-img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/upload" class="nav-logo">← BACK TO FEED</a>
+        <div class="nav-links">
+            <span style="opacity: 0.7;">Style Recommendation</span>
+        </div>
+    </nav>
+
+    <div class="layout">
+        <div class="main-item">
+            <img src="{{ img }}" class="main-img" onerror="this.src='/static/images/default.jpg'">
+            <h1 style="margin-top: 30px; font-weight: 800; font-size: 2rem;">{{ name }}</h1>
+        </div>
+
+        <div class="sidebar">
+            <h2 style="margin-bottom: 25px; font-size: 1.1rem; letter-spacing: 1px;">COMPLETE THE LOOK</h2>
+            <div id="pairing-list">
+                {% if pairings %}
+                    {% for item in pairings %}
+                    <div class="pair-item">
+                        <img src="{{ item.image }}" class="pair-img" onerror="this.src='/static/images/default.jpg'">
+                        <div>
+                            <h4 style="margin: 0; color: var(--sky-blue); font-size: 0.9rem;">{{ item.name }}</h4>
+                            <p style="margin: 4px 0 0; font-size: 0.75rem; opacity: 0.7;">{{ item.display_name[:40] }}...</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="opacity: 0.5;">No pairings found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyrdrobe | Join the Style Revolution</title>
+    <style>
+        :root {
+            --midnight-blue: #1C2E4A;
+            --teal: #567C8D;
+            --beige: #F5EFEB;
+            --sky-blue: #C8D9E6;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--midnight-blue) 0%, var(--teal) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(28, 46, 74, 0.2);
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+/* Container for the links */
+.nav-links {
+    display: flex;
+    gap: 40px; /* Space between links */
+    align-items: center;
+}
+
+/* Individual Link Styling */
+.nav-link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700; /* Bold like your reference image */
+    transition: all 0.3s ease;
+    opacity: 0.85; /* Slightly faded by default */
+    letter-spacing: 0.5px;
+}
+
+/* Hover Effect */
+.nav-link:hover {
+    opacity: 1;
+    color: var(--sky-blue);
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+/* Optional: Active link styling to show which page you are on */
+.nav-link.active {
+    opacity: 1;
+    border-bottom: 2px solid var(--sky-blue);
+    padding-bottom: 5px;
+}
+        .register-card {
+            background: var(--white);
+            width: 90%;
+            max-width: 600px;
+            margin: 40px 0;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrap {
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 { color: var(--midnight-blue); margin-bottom: 10px; font-size: 2rem; }
+        p { color: var(--teal); margin-bottom: 30px; }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            flex: 1;
+            text-align: left;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--midnight-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .input-box input, .input-box select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--sky-blue);
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus { border-color: var(--teal); }
+
+        .btn-grad {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(to right, var(--midnight-blue), var(--teal));
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-grad:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        .footer-text { margin-top: 25px; color: var(--teal); font-size: 0.9rem; }
+        .footer-text a { color: var(--midnight-blue); text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <a href="/" class="nav-logo">WYRDROBE.</a>
+    <div class="nav-links">
+        <a href="/upload">Upload</a>
+        <a href="/history">History</a>
+        <a href="/settings">Profile</a> <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+    <div class="register-card">
+        <div class="content-wrap">
+            <h2>Join the Club</h2>
+            <p>Create your account to start your style journey.</p>
+
+<form action="/register" method="POST" id="registerForm">
+    <div class="form-row">
+        <div class="input-box">
+            <label>Username</label>
+            <input type="text" name="name" placeholder="Choose a handle" required>
+        </div>
+        <div class="input-box">
+            <label>Email Address</label>
+            <input type="email" name="email" pattern=".+@gmail\.com" title="Use @gmail.com" placeholder="example@gmail.com" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="input-box">
+            <label>Password</label>
+            <input type="password" name="password" id="password" minlength="8" placeholder="Min. 8 characters" required>
+        </div>
+        <div class="input-box">
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" id="confirm_password" placeholder="Repeat password" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="input-box">
+            <label>Phone Number</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required style="flex: 2;">
+                <button type="button" id="otp-btn" onclick="sendOTP()" 
+                        style="flex: 1; background: var(--midnight-blue); color: white; border: none; border-radius: 12px; cursor: pointer; font-size: 0.75rem; font-weight: 700;">
+                    SEND OTP
+                </button>
+            </div>
+        </div>
+        <div class="input-box">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="" disabled selected>Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="otp-section" style="display: none; margin-bottom: 20px; padding: 15px; background: var(--beige); border-radius: 15px; border: 2px dashed var(--sky-blue);">
+        <label style="display: block; margin-bottom: 8px; color: var(--midnight-blue); font-weight: 600;">Verification Code</label>
+        <input type="text" id="otp-input" placeholder="Enter 6-digit code" maxlength="6" 
+               onkeyup="verifyOTP()" style="width: 100%; padding: 12px; text-align: center; letter-spacing: 4px; border-radius: 10px; border: 1px solid var(--teal);">
+        <p id="otp-msg" style="font-size: 0.8rem; margin-top: 5px; font-weight: 600;"></p>
+    </div>
+
+    <button type="submit" class="btn-grad" id="submit-btn" disabled style="opacity: 0.5; cursor: not-allowed;">CREATE ACCOUNT</button>
+</form>
+
+<script>
+    const registrationForm = document.getElementById('registerForm');
+    const passwordField = document.getElementById('password');
+    const confirmField = document.getElementById('confirm_password');
+    const submitBtn = document.getElementById('submit-btn');
+
+    // OTP LOGIC
+    function sendOTP() {
+        const phone = document.getElementById('phone').value;
+        if(phone.length !== 10) { alert("Enter a valid 10-digit phone number."); return; }
+        
+        fetch('/send_otp', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({phone: phone})
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                document.getElementById('otp-section').style.display = 'block';
+                document.getElementById('otp-btn').innerText = 'RESEND';
+                alert("OTP Sent! Check your terminal for the code.");
+            }
+        });
+    }
+
+    function verifyOTP() {
+        const phone = document.getElementById('phone').value;
+        const otp = document.getElementById('otp-input').value;
+        const msg = document.getElementById('otp-msg');
+
+        if(otp.length === 6) {
+            fetch('/verify_otp', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({phone: phone, otp: otp})
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    msg.innerText = "✓ Phone Verified Successfully";
+                    msg.style.color = "green";
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = "1";
+                    submitBtn.style.cursor = "pointer";
+                } else {
+                    msg.innerText = "× Invalid OTP. Please try again.";
+                    msg.style.color = "red";
+                }
+            });
+        }
+    }
+
+    // PASSWORD VALIDATION
+    registrationForm.addEventListener('submit', function(event) {
+        if (passwordField.value !== confirmField.value) {
+            alert("Passwords do not match!");
+            confirmField.value = "";
+            confirmField.focus();
+            event.preventDefault();
+        }
+    });
+</script>
+</body>
+</html>

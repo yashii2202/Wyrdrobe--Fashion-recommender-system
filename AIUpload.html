@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyrdrobe | AI Discovery</title>
+    <style>
+        :root {
+            --midnight-blue: #1C2E4A;
+            --teal: #567C8D;
+            --beige: #F5EFEB;
+            --sky-blue: #C8D9E6;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--midnight-blue) 0%, var(--teal) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- CONSTANT NAV BAR --- */
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(28, 46, 74, 0.2);
+        }
+
+        .nav-logo {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- CONTENT AREA --- */
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 90%;
+            max-width: 500px;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .upload-box {
+            border: 2px dashed var(--sky-blue);
+            border-radius: 20px;
+            padding: 40px 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .upload-box:hover {
+            background: rgba(200, 217, 230, 0.1);
+            border-color: var(--white);
+        }
+
+        .upload-box img {
+            margin-bottom: 10px;
+        }
+
+        #imagePreview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 15px;
+            display: none;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--midnight-blue);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background-color: var(--sky-blue);
+        }
+
+        .status-msg {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--sky-blue);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo">WYRDROBE.</a>
+        <div class="nav-links">
+	    <a href="/history">View My Search History</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="login-card">
+        <h2>AI Style Discovery</h2>
+        <p>Upload a photo of any outfit to find similar matches from our curated collection.</p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <div class="upload-box" id="drop-area" onclick="document.getElementById('fileInput').click()">
+                <div id="upload-content">
+                    <img src="https://cdn-icons-png.flaticon.com/512/126/126477.png" width="50" style="filter: invert(1); opacity: 0.7;">
+                    <p>Click to select or drag your fashion inspiration</p>
+                </div>
+                <img id="imagePreview">
+                <input type="file" name="file" id="fileInput" hidden required accept="image/*" onchange="previewImage(this)">
+            </div>
+            
+            <button type="submit" class="btn-primary">Find Similar Styles</button>
+        </form>
+
+        <div class="status-msg" id="statusMsg">Ready for analysis</div>
+    </div>
+
+    <script>
+        // Preview logic to show image before submitting
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            const content = document.getElementById('upload-content');
+            const status = document.getElementById('statusMsg');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    content.style.display = 'none';
+                    status.innerText = "Image selected: " + input.files[0].name;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

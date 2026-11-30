@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyrdrobe | Account Settings</title>
+    <!-- Uniform Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight-blue: #1C2E4A;
+            --teal: #567C8D;
+            --beige: #F5EFEB;
+            --sky-blue: #C8D9E6;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--midnight-blue) 0%, var(--teal) 100%);
+            min-height: 100vh;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* --- CONSTANT NAV BAR --- */
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(28, 46, 74, 0.2);
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-decoration: none;
+            color: var(--beige);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--sky-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        /* --- SETTINGS CONTAINER --- */
+        .settings-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--beige);
+        }
+
+        .header p {
+            color: var(--sky-blue);
+            font-size: 0.9rem;
+        }
+
+        /* --- FORM GRID --- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--sky-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group input, .input-group select {
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--midnight-blue);
+            transition: 0.3s;
+        }
+
+        /* --- READ ONLY STYLE --- */
+        .input-group input:disabled {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            color: var(--beige);
+            cursor: not-allowed;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--sky-blue);
+            box-shadow: 0 0 15px rgba(200, 217, 230, 0.3);
+        }
+
+        /* --- UPDATE BUTTON --- */
+        .btn-save {
+            grid-column: span 2;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 15px;
+            border: none;
+            background: linear-gradient(to right, var(--sky-blue), var(--beige));
+            color: var(--midnight-blue);
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            filter: brightness(1.1);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--sky-blue);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .btn-save { grid-column: span 1; }
+            .settings-container { padding: 30px; margin: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="recommendations.html" class="nav-logo">WYRDROBE.</a>
+        <div class="nav-links">
+            <a href="AI Upload.html">Upload</a>
+            <a href="AI Home.html" style="opacity: 0.7;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="settings-container">
+        <div class="header">
+            <h1>Account Settings</h1>
+            <p>Keep your profile updated for better styling matches.</p>
+        </div>
+
+        <form class="form-grid" action="/settings" method="POST" id="settingsForm">
+    <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" value="{{ user['username'] }}" disabled>
+    </div>
+    <div class="input-group">
+        <label>Gender</label>
+        <input type="text" value="{{ user['gender'] }}" disabled>
+    </div>
+
+    <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" name="email" value="{{ user['email'] }}" required>
+    </div>
+    <div class="input-group">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" value="{{ user['phone'] }}" pattern="[0-9]{10}" required>
+    </div>
+    <div class="input-group">
+        <label>New Password (Leave blank to keep current)</label>
+        <input type="password" name="password" id="password" minlength="8">
+    </div>
+    <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirm_password">
+    </div>
+
+    <button type="submit" class="btn-save">Update Profile</button>
+</form>
+
+<form action="/delete_account" method="POST" onsubmit="return confirm('Are you absolutely sure? This will delete all your history and recommendations.');" style="margin-top: 20px; width: 100%;">
+    <button type="submit" style="background: #ff4d4d; color: white; width: 100%; padding: 15px; border-radius: 15px; border: none; font-weight: 800; cursor: pointer;">
+        DELETE ACCOUNT PERMANENTLY
+    </button>
+</form>
+
+        <div class="footer-note">
+            Fields like Name and Gender cannot be changed for security. Please contact support to modify them.
+        </div>
+    </div>
+
+</body>
+</html>

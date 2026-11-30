@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyrdrobe | Sign In</title>
+    <style>
+        :root {
+            --midnight-blue: #1C2E4A;
+            --teal: #567C8D;
+            --beige: #F5EFEB;
+            --sky-blue: #C8D9E6;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--midnight-blue) 0%, var(--teal) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- CONSTANT NAV BAR --- */
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(28, 46, 74, 0.2);
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-decoration: none;
+            color: var(--beige);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--sky-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        /* --- LOGIN CARD (Glass-morphism) --- */
+        .login-card {
+            background: var(--beige);
+            width: 95%;
+            max-width: 450px; /* Slimmer for login */
+            margin: auto; /* Centering vertically in the remaining space */
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Decorative Accent Circle (Matches Registration Page) */
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: -40px;
+            left: -40px;
+            width: 120px;
+            height: 120px;
+            background: var(--sky-blue);
+            border-radius: 50%;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .content-wrap { position: relative; z-index: 1; }
+
+        .login-card h2 {
+            color: var(--midnight-blue);
+            font-size: 2.2rem;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+        }
+
+        .login-card p {
+            color: var(--teal);
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* --- STYLISH INPUTS --- */
+        .input-box {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--midnight-blue);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid var(--sky-blue);
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--midnight-blue);
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: var(--midnight-blue);
+            box-shadow: 0 0 10px rgba(28, 46, 74, 0.1);
+            background: #fff;
+        }
+
+        /* --- ACTION BUTTON --- */
+        .btn-grad {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(to right, var(--midnight-blue), var(--teal));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(28, 46, 74, 0.2);
+        }
+
+        .btn-grad:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px rgba(28, 46, 74, 0.3);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--teal);
+        }
+
+        .footer-text a {
+            color: var(--midnight-blue);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+       <a href="/" class="nav-logo">WYRDROBE.</a>
+        <div class="nav-links">
+        </div>
+    </nav>
+
+    <div class="login-card">
+        <div class="content-wrap">
+            <h2>Welcome Back</h2>
+            <p>Enter your details to access your wardrobe.</p>
+
+<form action="/login" method="POST">
+    <div class="input-box">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="enter username" required>
+    </div>
+    <div class="input-box">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+    </div>
+    <button type="submit" class="btn-grad">SIGN IN</button>
+</form>
+            <div class="footer-text">
+                New to Wyrdrobe? <a href="/register">Register here</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
