@@ -49,7 +49,7 @@ wyrdrobe/
 
 ## Dataset and data files (not included)
 
-The product catalogue comes from a public Kaggle fashion product images dataset (the small version). `[ADD DATASET LINK]` The product images, the SQLite database, the FAISS index (`fashion_index.index`) and the ID map (`id_map.pkl`, 44,441 product IDs) are not stored in this repository because of their size.
+The product catalogue comes from a public Kaggle fashion product images dataset (the small version). `https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small` The product images, the SQLite database, the FAISS index (`fashion_index.index`) and the ID map (`id_map.pkl`, 44,441 product IDs) are not stored in this repository because of their size.
 
 To run the app you need these in a project folder, with the paths set at the top of `ap.py`:
 
