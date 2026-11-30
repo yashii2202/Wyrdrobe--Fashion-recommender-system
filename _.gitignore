@@ -1,0 +1,22 @@
+# Data, model index and database (too large / not for repo)
+*.db
+*.index
+*.pkl
+static/images/
+static/uploads/
+*.jpg
+*.jpeg
+*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

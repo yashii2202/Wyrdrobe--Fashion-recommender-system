@@ -1,0 +1,6 @@
+flask
+flask-cors
+tensorflow
+faiss-cpu
+numpy
+Pillow
